@@ -7,6 +7,65 @@
  const difficulty = document.getElementById('difficulty');
  const oLabel = document.getElementById('oLabel');
  const toast = document.getElementById('toast');
+ const soundBtn = document.getElementById('soundBtn');
+  let soundEnabled = localStorage.getItem('xoSound') !== 'off';
+  let audioContext = null;
+
+  function updateSoundButton() {
+    soundBtn.textContent = soundEnabled ? '♫' : '♪';
+    soundBtn.title = soundEnabled ? 'Sound on' : 'Sound off';
+    soundBtn.setAttribute(
+      'aria-label',
+      soundEnabled ? 'Turn sound off' : 'Turn sound on'
+    );
+  }
+
+  function playTone(frequency, start, duration, type = 'sine') {
+    if (!soundEnabled) return;
+
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+
+      audioContext = audioContext || new Audio();
+      if (audioContext.state === 'suspended') {
+        audioContext.resume();
+      }
+
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const time = audioContext.currentTime + start;
+
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, time);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.exponentialRampToValueAtTime(0.07, time + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(time);
+      oscillator.stop(time + duration);
+    } catch (error) {
+      // Sound is optional; the game continues without it.
+    }
+  }
+
+  function playMoveSound() {
+    playTone(520, 0, 0.09, 'sine');
+  }
+
+  function playWinSound() {
+    [523, 659, 784, 1047].forEach((frequency, i) => {
+      playTone(frequency, i * 0.12, 0.22);
+    });
+  }
+
+  function playDrawSound() {
+    [440, 370, 330].forEach((frequency, i) => {
+      playTone(frequency, i * 0.15, 0.18);
+    });
+  }
 
  const wins = [
   [0,1,2],[3,4,5],[6,7,8],
