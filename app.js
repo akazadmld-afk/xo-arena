@@ -165,9 +165,9 @@
   if (over || board[i]) return;
   if (mode === 'cpu' && turn !== 'X') return;
 
- board[i] = turn;
- playMoveSound();
- afterMove();
+  board[i] = turn;
+  playMoveSound();
+  afterMove();
  }
 
  // Minimax: computer O maximizes, player X minimizes.
@@ -229,6 +229,7 @@
   if (choice === undefined) return;
 
   board[choice] = 'O';
+  playMoveSound();
   afterMove();
  }
 
