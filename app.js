@@ -122,6 +122,7 @@
    over = true;
    scores[w.player]++;
    saveScores();
+   playWinSound();
 
    w.line.forEach(i => cells[i].classList.add('winner'));
 
@@ -138,6 +139,7 @@
    over = true;
    scores.D++;
    saveScores();
+   playDrawSound();
    statusText.textContent = "It's a draw!";
    render();
    return true;
