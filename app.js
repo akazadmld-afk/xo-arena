@@ -298,4 +298,16 @@
    navigator.serviceWorker.register('./sw.js').catch(() => {})
   );
  }
+
+   soundBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    localStorage.setItem('xoSound', soundEnabled ? 'on' : 'off');
+    updateSoundButton();
+
+    if (soundEnabled) {
+      playTone(660, 0, 0.12);
+    }
+  });
+
+  updateSoundButton();
 })();
