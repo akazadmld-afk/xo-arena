@@ -115,38 +115,69 @@
   });
  }
 
- function finish() {
+ 
+function finish() {
   const w = winner(board);
 
   if (w) {
-   over = true;
-   scores[w.player]++;
-   saveScores();
-   playWinSound();
+    over = true;
+    scores[w.player]++;
+    saveScores();
+    playWinSound();
 
-   w.line.forEach(i => cells[i].classList.add('winner'));
+    w.line.forEach(i => cells[i].classList.add('winner'));
 
-   statusText.textContent =
-    mode === 'cpu'
-     ? (w.player === 'X' ? 'You win!' : 'Computer wins!')
-     : `Player ${w.player} wins!`;
+    // Draw the winning line
+    const winLine = document.getElementById('winLine');
 
-   render();
-   return true;
+    if (winLine) {
+      winLine.innerHTML = '';
+
+      const first = w.line[0];
+      const last = w.line[2];
+
+      const x1 = ((first % 3) + 0.5) * 100;
+      const y1 = (Math.floor(first / 3) + 0.5) * 100;
+      const x2 = ((last % 3) + 0.5) * 100;
+      const y2 = (Math.floor(last / 3) + 0.5) * 100;
+
+      const line = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        'line'
+      );
+
+      line.setAttribute('x1', x1);
+      line.setAttribute('y1', y1);
+      line.setAttribute('x2', x2);
+      line.setAttribute('y2', y2);
+      line.setAttribute('pathLength', '100');
+
+      winLine.setAttribute('viewBox', '0 0 300 300');
+      winLine.appendChild(line);
+    }
+
+    statusText.textContent =
+      mode === 'cpu'
+        ? (w.player === 'X' ? 'You win!' : 'Computer wins!')
+        : `Player ${w.player} wins!`;
+
+    render();
+    return true;
   }
 
   if (board.every(Boolean)) {
-   over = true;
-   scores.D++;
-   saveScores();
-   playDrawSound();
-   statusText.textContent = "It's a draw!";
-   render();
-   return true;
+    over = true;
+    scores.D++;
+    saveScores();
+    playDrawSound();
+    statusText.textContent = "It's a draw!";
+    render();
+    return true;
   }
 
   return false;
- }
+}
+
 
  function afterMove() {
   if (finish()) return;
