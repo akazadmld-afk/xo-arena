@@ -323,6 +323,52 @@ function finish() {
  document.getElementById('themeBtn')
   .addEventListener('click',() => document.body.classList.toggle('light'));
 
+ // XO ARENA SETTINGS
+
+const settingsBtn = document.getElementById('settingsBtn');
+const settingsOverlay = document.getElementById('settingsOverlay');
+const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+const settingsDoneBtn = document.getElementById('settingsDoneBtn');
+const settingsSoundBtn = document.getElementById('settingsSoundBtn');
+const settingsThemeBtn = document.getElementById('settingsThemeBtn');
+
+function updateSettingsButtons() {
+  settingsSoundBtn.textContent = soundEnabled ? 'On' : 'Off';
+  settingsThemeBtn.textContent =
+    document.body.classList.contains('light') ? 'Light' : 'Dark';
+}
+
+function openSettings() {
+  updateSettingsButtons();
+  settingsOverlay.classList.add('active');
+}
+
+function closeSettings() {
+  settingsOverlay.classList.remove('active');
+}
+
+settingsBtn.addEventListener('click', openSettings);
+closeSettingsBtn.addEventListener('click', closeSettings);
+settingsDoneBtn.addEventListener('click', closeSettings);
+
+settingsOverlay.addEventListener('click', (event) => {
+  if (event.target === settingsOverlay) closeSettings();
+});
+
+settingsSoundBtn.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  localStorage.setItem('xoSound', soundEnabled ? 'on' : 'off');
+  updateSoundButton();
+  updateSettingsButtons();
+
+  if (soundEnabled) playTone(660, 0, 0.12);
+});
+
+settingsThemeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  updateSettingsButtons();
+});
+ 
  paintScores();
  render();
  statusText.textContent = 'Your turn — X';
