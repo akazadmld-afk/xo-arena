@@ -12,3 +12,133 @@
 footer{display:flex;justify-content:space-between;color:#667a94;font-size:8px;letter-spacing:1.2px;font-weight:800;margin:20px 3px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#f3f6fc;color:#172235;padding:10px 16px;border-radius:20px;font-size:12px;font-weight:700;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 body.light{color-scheme:light;--bg:#eaf0f7;--panel:#fff;--panel2:#fff;--line:#d5dfeb;--text:#19283c;--muted:#64758b;--shadow:0 22px 60px #7f93ad30;background:radial-gradient(ellipse at 50% 0%,#d4e7f1 0%,var(--bg) 60%)}body.light .game-card{background:linear-gradient(145deg,#fff,#f0f5fb);border-color:#d5dfeb}body.light .cell{background:linear-gradient(145deg,#f4f8fc,#e8eff7);border-color:#d5dfeb}body.light .mode.active{color:#10202b}
 @media(max-width:360px){body{padding:16px 11px}.game-card{padding:12px}.board{gap:6px}.cell{border-radius:10px}.difficulty>span{font-size:8px}.levels button{padding:6px 8px}}
+
+
+/* XO ARENA FULL-SCREEN RESPONSIVE LAYOUT */
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  margin: 0;
+  align-items: stretch;
+}
+
+.app {
+  width: min(100%, 560px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(12px, env(safe-area-inset-top))
+           max(14px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.hero {
+  padding: clamp(8px, 2vh, 20px) 0;
+}
+
+.game-card {
+  padding: clamp(12px, 2vw, 18px);
+}
+
+.board {
+  width: min(100%, 42vh, 76vw);
+  max-width: none;
+  gap: clamp(6px, 1.5vw, 10px);
+}
+
+.cell {
+  width: 100%;
+  font-size: clamp(44px, 12vw, 76px);
+}
+
+footer {
+  margin-bottom: 4px;
+}
+
+/* LANDSCAPE MODE */
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .app {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: minmax(230px, 0.85fr) minmax(280px, 1.15fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: clamp(14px, 3vw, 30px);
+    row-gap: 6px;
+    align-content: center;
+    align-items: center;
+    padding: max(8px, env(safe-area-inset-top))
+             max(16px, env(safe-area-inset-right))
+             max(8px, env(safe-area-inset-bottom))
+             max(16px, env(safe-area-inset-left));
+  }
+
+  .top {
+    grid-column: 1 / -1;
+  }
+
+  .hero {
+    grid-column: 1;
+    padding: 4px 0;
+  }
+
+  .hero h2 {
+    font-size: clamp(25px, 5vh, 36px);
+  }
+
+  .sub {
+    font-size: 11px;
+  }
+
+  .mode-switch,
+  .difficulty,
+  .scoreboard {
+    grid-column: 1;
+    margin-top: 3px;
+    margin-bottom: 3px;
+  }
+
+  .game-card {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    padding: 10px;
+    width: 100%;
+  }
+
+  .status {
+    margin-bottom: 8px;
+  }
+
+  .board {
+    width: min(100%, calc(100dvh - 125px));
+    gap: 6px;
+  }
+
+  .cell {
+    font-size: clamp(36px, 10vh, 60px);
+  }
+
+  .actions {
+    margin-top: 9px;
+  }
+
+  .actions button {
+    padding: 10px 5px;
+  }
+
+  footer {
+    grid-column: 1;
+    margin: 4px 2px;
+  }
+}
+
