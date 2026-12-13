@@ -58,7 +58,7 @@ body {
 .cell {
   width: auto;
   min-width: 0;
-  font-size: clamp(44px, 12vw, 76px);
+  font-size: clamp(48px, 13vw, 80px);
 }
 
 footer {
@@ -128,7 +128,7 @@ footer {
   .cell {
     width: auto;
     min-width: 0;
-    font-size: clamp(36px, 10vh, 60px);
+    font-size: clamp(40px, 11vh, 64px);
   }
 
   .actions {
