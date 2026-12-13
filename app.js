@@ -269,10 +269,14 @@ function finish() {
   board = Array(9).fill('');
   turn = 'X';
   over = false;
+
+  const winLine = document.getElementById('winLine');
+  if (winLine) winLine.innerHTML = '';
+
   render();
 
   statusText.textContent =
-   mode === 'cpu' ? 'Your turn — X' : "Player X's turn";
+    mode === 'cpu' ? 'Your turn — X' : "Player X's turn";
  }
 
  function newGame() {
