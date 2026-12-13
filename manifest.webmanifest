@@ -4,7 +4,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "orientation": "any",
+"orientation": "any",
   "background_color": "#101827",
   "theme_color": "#101827",
   "description": "Play Tic-Tac-Toe against the computer or a friend, online or offline.",
