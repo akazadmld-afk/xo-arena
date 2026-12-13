@@ -127,7 +127,6 @@ function finish() {
 
     w.line.forEach(i => cells[i].classList.add('winner'));
 
-    // Draw the winning line
     const winLine = document.getElementById('winLine');
 
     if (winLine) {
