@@ -469,3 +469,56 @@ body {
     width: min(100%, calc(100dvh - 145px));
   }
 }
+
+@media (orientation: landscape) and (max-height: 700px) {
+  .app {
+    padding-top: 3px;
+    padding-bottom: 3px;
+    row-gap: 0;
+  }
+
+  .hero {
+    padding: 0;
+  }
+
+  .hero h2 {
+    font-size: clamp(21px, 4vh, 29px);
+    margin: 3px 0;
+  }
+
+  .mode-switch {
+    padding: 3px;
+  }
+
+  .mode {
+    padding: 8px 4px;
+  }
+
+  .difficulty {
+    margin: 1px 0;
+  }
+
+  .score {
+    padding: 6px 4px;
+  }
+
+  .game-card {
+    padding: 7px;
+  }
+
+  .status {
+    margin-bottom: 4px;
+  }
+
+  .actions {
+    margin-top: 5px;
+  }
+
+  .actions button {
+    padding: 7px 4px;
+  }
+
+  footer {
+    margin: 0;
+  }
+}
