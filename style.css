@@ -463,3 +463,9 @@ body {
   box-shadow: 0 0 12px #00f5ff66;
 }
 
+
+@media (orientation: landscape) and (max-height: 700px) {
+  .board {
+    width: min(100%, calc(100dvh - 145px));
+  }
+}
