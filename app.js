@@ -12,13 +12,15 @@
   let audioContext = null;
 
   function updateSoundButton() {
-    soundBtn.textContent = soundEnabled ? '♫' : '♪';
-    soundBtn.title = soundEnabled ? 'Sound on' : 'Sound off';
-    soundBtn.setAttribute(
-      'aria-label',
-      soundEnabled ? 'Turn sound off' : 'Turn sound on'
-    );
-  }
+  if (!soundBtn) return;
+
+  soundBtn.textContent = soundEnabled ? '♫' : '♪';
+  soundBtn.title = soundEnabled ? 'Sound on' : 'Sound off';
+  soundBtn.setAttribute(
+    'aria-label',
+    soundEnabled ? 'Turn sound off' : 'Turn sound on'
+  );
+}
 
   function playTone(frequency, start, duration, type = 'sine') {
     if (!soundEnabled) return;
@@ -320,9 +322,6 @@ function finish() {
   });
  });
 
- document.getElementById('themeBtn')
-  .addEventListener('click',() => document.body.classList.toggle('light'));
-
  // XO ARENA SETTINGS
 
 const settingsBtn = document.getElementById('settingsBtn');
@@ -378,16 +377,6 @@ settingsThemeBtn.addEventListener('click', () => {
    navigator.serviceWorker.register('./sw.js').catch(() => {})
   );
  }
-
-   soundBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    localStorage.setItem('xoSound', soundEnabled ? 'on' : 'off');
-    updateSoundButton();
-
-    if (soundEnabled) {
-      playTone(660, 0, 0.12);
-    }
-  });
  
   updateSoundButton();
 })();
